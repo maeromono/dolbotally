@@ -8,12 +8,12 @@ Prerequisites:
 
 ### Latest release (recommended)
 ```bash
-    cargo install --locked dolbotally
+cargo install --locked dolbotally
 ```
 
 ### From source
 ```bash
-    git clone https://codeberg.org/maeromono/dolbotally && cd dolbotally && cargo install --path .
+cargo install --git https://codeberg.org/maeromono/dolbotally --locked
 ```
 
 ## Roadmap.
