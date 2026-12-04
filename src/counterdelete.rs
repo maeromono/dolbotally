@@ -21,7 +21,7 @@ pub fn render_counterdelete_screen(dt: &mut DumbTallyApp, frame: &mut Frame, are
         return;
     };
     let delete_confirmation_message = Paragraph::new(format!(
-        "Permanently delete counter \"{}\"?\nPress y to confirm or n to cancel.",
+        "Permanently delete counter \"{}\"?\nThis action is irreversible (unless you have a backup).\nPress y to confirm or n to cancel.",
         counter.name
     ))
     .wrap(Wrap { trim: false })
