@@ -138,8 +138,10 @@ pub fn handle_keys(dt: &mut DumbTallyApp, key: &KeyEvent) {
             dt.state = DumbTallyAppState::Main;
             reset_textareas(dt);
         }
-        KeyCode::Tab => dt.counter_edit.current_focus = next_cycle(&dt.counter_edit.current_focus),
-        KeyCode::BackTab => {
+        KeyCode::Tab | KeyCode::Down => {
+            dt.counter_edit.current_focus = next_cycle(&dt.counter_edit.current_focus)
+        }
+        KeyCode::BackTab | KeyCode::Up => {
             dt.counter_edit.current_focus = previous_cycle(&dt.counter_edit.current_focus)
         }
         KeyCode::Enter => confirm_edit(dt),
