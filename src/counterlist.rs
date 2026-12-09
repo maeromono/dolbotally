@@ -13,7 +13,7 @@ use crate::{
 
 pub fn render_counter_list(dt: &mut DumbTallyApp, frame: &mut Frame, area: Rect) {
     let mut counter_list: Vec<String> = vec![];
-    if dt.counters.counters.len() == 0 {
+    if dt.counters.counters.is_empty() {
         frame.render_widget(
             Paragraph::new("No counters.\nHit Esc, then n\nto make a new counter.")
                 .red()

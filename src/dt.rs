@@ -103,8 +103,8 @@ impl DumbTallyApp {
                 }
                 _ => {}
             }
-            render_header(&self, frame, main_layout[0]);
-            render_footer(&self, frame, main_layout[2]);
+            render_header(self, frame, main_layout[0]);
+            render_footer(self, frame, main_layout[2]);
         }
     }
 

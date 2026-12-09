@@ -47,7 +47,7 @@ pub fn handle_keys(dt: &mut DumbTallyApp, key: &KeyEvent) {
 fn confirm_delete(dt: &mut DumbTallyApp) {
     let mut counter_index = dt.counters.counter_index;
     dt.counters.counters.remove(counter_index);
-    if dt.counters.counters.len() == 0 {
+    if dt.counters.counters.is_empty() {
         dt.state = DumbTallyAppState::CounterEdit;
     } else if counter_index >= dt.counters.counters.len() {
         counter_index -= 1;

@@ -188,7 +188,7 @@ fn focus_highlight(focused: bool) -> Style {
 
 fn validate_name(textarea: &mut TextArea) -> bool {
     let length = textarea.lines()[0].len();
-    if length > 40 || length < 1 {
+    if !(1..=40).contains(&length) {
         textarea.set_style(Style::default().fg(Color::Black).bg(Color::Red));
         false
     } else {

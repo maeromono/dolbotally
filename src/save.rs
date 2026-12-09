@@ -7,19 +7,12 @@ use toml::{from_str, to_string};
 use crate::dt::Counter;
 
 #[derive(Serialize, Deserialize)]
+#[derive(Default)]
 pub struct DolbotallyCounters {
     pub counters: Vec<Counter>,
     pub counter_index: usize,
 }
 
-impl Default for DolbotallyCounters {
-    fn default() -> Self {
-        Self {
-            counters: vec![],
-            counter_index: 0
-        }
-    }
-}
 
 fn save_path() -> Result<PathBuf> {
     let dirs = ProjectDirs::from("sh.surge", "maeromono", "dolbotally")
@@ -51,7 +44,7 @@ pub fn load_counters() -> Result<DolbotallyCounters> {
     match from_str(&contents) {
         Ok(counters) => Ok(counters),
         Err(err) => {
-            let _ = rename(&path, &path.with_extension("corrupt"));
+            let _ = rename(&path, path.with_extension("corrupt"));
             Err(Error::new(ErrorKind::InvalidData, err))
         }
     }

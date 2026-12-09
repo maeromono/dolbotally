@@ -23,11 +23,11 @@ pub fn render_counter(dt: &mut DumbTallyApp, frame: &mut Frame, area: Rect) {
     ])
     .split(area);
     render_value(
-        &counter,
+        counter,
         frame,
         counter_layout[0].centered_vertically(Constraint::Max(8)),
     );
-    render_gauge(&counter, frame, counter_layout[1]);
+    render_gauge(counter, frame, counter_layout[1]);
 }
 
 fn render_value(counter: &Counter, frame: &mut Frame, area: Rect) {
