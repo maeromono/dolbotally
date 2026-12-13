@@ -1,11 +1,11 @@
 [package]
 name = "dolbotally"
-version = "0.4.42"
+version = "0.4.5"
 authors = ["MaeroMono"]
 edition = "2024"
 license = "GPL-3.0"
 description = "Frankly simplish multi-tally counter."
-repository = "https://codeberg.org/maeromono/dolbotally"
+repository = "https://codeberg.org/maero/dolbotally"
 homepage = "https://maero.surge.sh/projects/dolbotally/"
 readme = "README.md"
 keywords = ["tui", "tally", "counter"]
