@@ -17,11 +17,7 @@ pub fn render_counter(dt: &mut DumbTallyApp, frame: &mut Frame, area: Rect) {
     if dt.cached_counter_name != counter.name {
         dt.cached_counter_name = counter.name.clone();
     }
-    let counter_layout = Layout::vertical([
-        Constraint::Fill(1),
-        Constraint::Length(1),
-    ])
-    .split(area);
+    let counter_layout = Layout::vertical([Constraint::Fill(1), Constraint::Length(1)]).split(area);
     render_value(
         counter,
         frame,
@@ -90,12 +86,14 @@ fn change_current_counter_val(dt: &mut DumbTallyApp, change: ChangeCounterValue)
         return;
     };
     counter.value = match change {
-        ChangeCounterValue::Increase => {
-            (counter.value + counter.pos_add).clamp(counter.min_val, counter.max_val)
-        }
-        ChangeCounterValue::Decrease => {
-            (counter.value - counter.pos_add).clamp(counter.min_val, counter.max_val)
-        }
+        ChangeCounterValue::Increase => counter
+            .value
+            .saturating_add(counter.pos_add)
+            .clamp(counter.min_val, counter.max_val),
+        ChangeCounterValue::Decrease => counter
+            .value
+            .saturating_sub(counter.neg_add)
+            .clamp(counter.min_val, counter.max_val),
         ChangeCounterValue::Min => counter.min_val,
         ChangeCounterValue::Max => counter.max_val,
         ChangeCounterValue::Reset => {
