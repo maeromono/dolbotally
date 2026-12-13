@@ -6,14 +6,10 @@ use ratatui::{
 
 use crate::dt::{DumbTallyApp, DumbTallyAppState};
 
-pub fn render_header(dt: &DumbTallyApp, frame: &mut Frame, area: Rect) {
+pub fn render_header(frame: &mut Frame, area: Rect) {
     let header = Layout::horizontal([Constraint::Length(18), Constraint::Fill(2)]).split(area);
     let name_and_ver = Paragraph::new(format!("dolbotally v{}", env!("CARGO_PKG_VERSION")));
-    let wm = if dt.state == DumbTallyAppState::Main {
-        Paragraph::new(dt.cached_counter_name.clone()).right_aligned()
-    } else {
-        Paragraph::new("maero.surge.sh").right_aligned()
-    };
+    let wm = Paragraph::new("maero.surge.sh").right_aligned();
     frame.render_widget(name_and_ver, header[0]);
     frame.render_widget(wm, header[1]);
 }
