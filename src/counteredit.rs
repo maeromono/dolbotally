@@ -219,6 +219,12 @@ fn confirm_edit(dt: &mut DumbTallyApp) {
         let min_val = dt.counter_edit.counter_minval_textarea.lines()[0]
             .parse()
             .unwrap();
+        let max_val = dt.counter_edit.counter_maxval_textarea.lines()[0]
+            .parse()
+            .unwrap();
+        if min_val >= max_val {
+            return;
+        }
         match dt.counter_edit.mode {
             CounterEditMode::New => {
                 dt.counters.counters.push(Counter {
@@ -231,9 +237,7 @@ fn confirm_edit(dt: &mut DumbTallyApp) {
                         .parse()
                         .unwrap(),
                     min_val,
-                    max_val: dt.counter_edit.counter_maxval_textarea.lines()[0]
-                        .parse()
-                        .unwrap(),
+                    max_val,
                 });
                 dt.state = DumbTallyAppState::Main;
             }
