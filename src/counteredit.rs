@@ -242,11 +242,6 @@ fn confirm_edit(dt: &mut DumbTallyApp) {
                     return;
                 };
                 counter.name = dt.counter_edit.counter_name_textarea.lines()[0].clone();
-                counter.value = if min_val > counter.value {
-                    min_val
-                } else {
-                    counter.value
-                };
                 counter.pos_add = dt.counter_edit.counter_posadd_textarea.lines()[0]
                     .parse()
                     .unwrap();
@@ -257,6 +252,7 @@ fn confirm_edit(dt: &mut DumbTallyApp) {
                 counter.max_val = dt.counter_edit.counter_maxval_textarea.lines()[0]
                     .parse()
                     .unwrap();
+                counter.value = counter.value.clamp(counter.min_val, counter.max_val);
                 dt.state = DumbTallyAppState::CounterPick;
             }
         }
